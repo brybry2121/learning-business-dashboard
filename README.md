@@ -8,6 +8,12 @@ A browser-based dashboard for exploring financial reporting and inventory manage
 
 Review the [current limitations](#current-limitations) before using it for business records.
 
+## Practical dashboard walkthrough
+
+See the LinkedIn project showcase for a practical view of the dashboard, its interface, and how the financial and inventory features work:
+
+**[View the practical dashboard demonstration](https://lnkd.in/gnS__r8h)**
+
 ## What this project does
 
 The dashboard helps users record inventory and financial information, calculate profitability and inventory value, and review business performance through four reports. It includes print and CSV export options and updates displayed totals as entries are made.
