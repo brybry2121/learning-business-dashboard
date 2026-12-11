@@ -113,7 +113,6 @@ Dashboard data is stored in the browser's `localStorage` and can persist between
 
 - HTML, CSS, and vanilla JavaScript
 - Browser `localStorage` for dashboard data
-- CDN-hosted Chart.js-related scripts and Font Awesome styles
 - Browser print and CSV downloads for reporting
 
 ## Project structure

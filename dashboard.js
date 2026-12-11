@@ -1014,6 +1014,12 @@ function printReport(reportType) {
   window.print();
 }
 
+function csvField(value) {
+  const text = String(value ?? '');
+  const safeText = typeof value === 'string' && /^[=+\-@]/.test(text) ? `'${text}` : text;
+  return `"${safeText.replace(/"/g, '""')}"`;
+}
+
 function exportToCSV(reportType) {
   let csvContent = '';
   let filename = '';
@@ -1025,17 +1031,17 @@ function exportToCSV(reportType) {
     
     csvContent += '\nRevenues\n';
     businessData.incomeStatement.revenues.forEach(item => {
-      csvContent += `Revenue,${item.name},${item.amount}\n`;
+      csvContent += `${csvField('Revenue')},${csvField(item.name)},${csvField(item.amount)}\n`;
     });
     
     csvContent += '\nCost of Goods Sold\n';
     businessData.incomeStatement.purchases.forEach(item => {
-      csvContent += `COGS,${item.name},${item.amount}\n`;
+      csvContent += `${csvField('COGS')},${csvField(item.name)},${csvField(item.amount)}\n`;
     });
     
     csvContent += '\nOperating Expenses\n';
     businessData.incomeStatement.operatingExpenses.forEach(item => {
-      csvContent += `Operating Expense,${item.name},${item.amount}\n`;
+      csvContent += `${csvField('Operating Expense')},${csvField(item.name)},${csvField(item.amount)}\n`;
     });
     
   } else if (reportType === 'balance') {
@@ -1045,22 +1051,22 @@ function exportToCSV(reportType) {
     
     csvContent += '\nAssets - Current\n';
     businessData.balanceSheet.currentAssets.forEach(item => {
-      csvContent += `Current Asset,${item.name},${item.amount}\n`;
+      csvContent += `${csvField('Current Asset')},${csvField(item.name)},${csvField(item.amount)}\n`;
     });
     
     csvContent += '\nAssets - Fixed\n';
     businessData.balanceSheet.fixedAssets.forEach(item => {
-      csvContent += `Fixed Asset,${item.name},${item.amount}\n`;
+      csvContent += `${csvField('Fixed Asset')},${csvField(item.name)},${csvField(item.amount)}\n`;
     });
     
     csvContent += '\nLiabilities - Current\n';
     businessData.balanceSheet.currentLiabilities.forEach(item => {
-      csvContent += `Current Liability,${item.name},${item.amount}\n`;
+      csvContent += `${csvField('Current Liability')},${csvField(item.name)},${csvField(item.amount)}\n`;
     });
     
     csvContent += '\nLiabilities - Long-term\n';
     businessData.balanceSheet.longLiabilities.forEach(item => {
-      csvContent += `Long-term Liability,${item.name},${item.amount}\n`;
+      csvContent += `${csvField('Long-term Liability')},${csvField(item.name)},${csvField(item.amount)}\n`;
     });
     
   } else if (reportType === 'cashflow') {
@@ -1070,12 +1076,12 @@ function exportToCSV(reportType) {
     
     csvContent += '\nOperating - Inflows\n';
     businessData.cashFlow.operIn.forEach(item => {
-      csvContent += `Operating Inflow,${item.name},${item.amount}\n`;
+      csvContent += `${csvField('Operating Inflow')},${csvField(item.name)},${csvField(item.amount)}\n`;
     });
     
     csvContent += '\nOperating - Outflows\n';
     businessData.cashFlow.operOut.forEach(item => {
-      csvContent += `Operating Outflow,${item.name},${item.amount}\n`;
+      csvContent += `${csvField('Operating Outflow')},${csvField(item.name)},${csvField(item.amount)}\n`;
     });
     
   } else if (reportType === 'inventory') {
@@ -1085,7 +1091,17 @@ function exportToCSV(reportType) {
     
     businessData.inventory.forEach(item => {
       const totalValue = item.unitCost * item.availableQty;
-      csvContent += `${item.sku},${item.name},${item.category},${item.unitCost},${item.sellingPrice},${item.availableQty},${totalValue},${item.taxCode},${item.taxExempt ? 'Yes' : 'No'}\n`;
+      csvContent += [
+        item.sku,
+        item.name,
+        item.category,
+        item.unitCost,
+        item.sellingPrice,
+        item.availableQty,
+        totalValue,
+        item.taxCode,
+        item.taxExempt ? 'Yes' : 'No'
+      ].map(csvField).join(',') + '\n';
     });
   }
   
