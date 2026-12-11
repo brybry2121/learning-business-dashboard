@@ -4,6 +4,19 @@ A browser-based dashboard for exploring financial reporting and inventory manage
 
 This project is intended for learning and demonstration. Review the [current limitations](#current-limitations) before using it for business records.
 
+## What this project does
+
+The dashboard helps users record inventory and financial information, calculate profitability and inventory value, and review business performance through four reports. It includes print and CSV export options and updates displayed totals as entries are made.
+
+Some inventory actions also add information to financial statements. These connections are **not yet complete**, so related entries may still need to be recorded or reconciled manually.
+
+## Current strengths
+
+- **Financial reporting:** Income statement, balance sheet, and cash flow views with calculated totals.
+- **Inventory management:** SKU, category, quantity, cost, selling price, and inventory valuation tracking.
+- **Business insights:** Revenue, expenses, gross and net income, inventory value, and potential profit.
+- **Accessible reporting:** Browser-based entry, printable reports, and CSV downloads.
+
 ## Features
 
 ### Income statement
@@ -34,7 +47,7 @@ Enter inflows and outflows for operating, investing, and financing activities. T
 
 Add products with an SKU, name, category, unit cost, selling price, quantity, tax code, and tax-exempt status. The dashboard shows inventory cost value, retail value, and potential profit based on the entered quantities and prices.
 
-Inventory rows also provide sale, expense, loan, and tax actions. Adding inventory records its cost as an inventory asset and an operating cash outflow. Some other cross-statement updates are incomplete; see [current limitations](#current-limitations).
+Inventory rows also provide sale, expense, loan, and tax actions. Adding inventory records its cost as an inventory asset and an operating cash outflow. The tax action requires a tax-rate function that is not currently provided. Other cross-statement updates are incomplete; see [current limitations](#current-limitations).
 
 ### Reporting
 
@@ -63,6 +76,12 @@ The basic dashboard does not require an install or build step. The page loads th
 4. In **Cash Flow**, enter operating, investing, and financing transactions.
 5. Review the numbers in each report and export or print the information you need.
 
+### Example: recording an inventory sale
+
+For a product costing **$40** and sold for **$55**, recording a sale of one unit adds **$55 revenue** and **$40 COGS** to the income statement and reduces the inventory quantity by one. This contributes **$15** to gross profit.
+
+The action does not automatically add the cash inflow or refresh the balance sheet's inventory value and retained earnings. Review those figures and record or reconcile the missing information separately.
+
 ## Data storage
 
 Dashboard data is stored in the browser's `localStorage` and can persist between visits in the same browser and site context. It is not automatically shared across browsers or devices. Clearing browser storage can delete the data, so keep independent backups of important information.
@@ -71,8 +90,10 @@ Dashboard data is stored in the browser's `localStorage` and can persist between
 
 - **Statement synchronization is partial.** Adding inventory updates the inventory asset and operating cash outflow, but not every transaction updates every statement. For example, the inventory sale action records revenue and COGS and reduces quantity, but does not automatically record the sale as a cash inflow or refresh the inventory asset and retained earnings. Review and reconcile reports manually.
 - **CSV exports are partial.** Income exports omit other income, other expenses, and taxes; balance sheet exports omit equity; cash flow exports include operating entries only. Review exported files before relying on them.
+- **Storage and users:** Data is local to the browser, with no built-in backup, user accounts, or role-based access.
 - **Integrations are not complete.** The Supabase client contains placeholder configuration, and the Stripe checkout example references a backend endpoint and placeholder key. The current dashboard initialization bypasses authentication.
-- **Accounting and tax results require independent review.** This is not a substitute for accounting software or professional advice.
+- **Reporting and inventory tools:** There is no dedicated PDF generator, historical reporting, barcode scanning, low-stock alerts, supplier management, or purchase-order workflow. Browser print-to-PDF may be available.
+- **Accounting and tax:** There is no general ledger, journal-entry or bank-reconciliation module, or dedicated accounts receivable/payable workflow. The inventory tax action depends on an undefined `getTaxRate` function. Results require independent review; this is not a substitute for accounting software or professional advice.
 
 ## Technology
 
@@ -100,11 +121,28 @@ learning-business-dashboard/
 
 ## Future improvements
 
-- Complete and validate cross-statement transaction synchronization.
-- Export every financial statement category and total.
-- Add automated tests and improve input validation.
-- Add secure authentication, cloud storage, and multi-user support.
-- Explore low-stock alerts, sales analytics, and forecasting.
+These are ideas, not implemented features or committed delivery dates.
+
+### High priority
+
+- Complete and validate transaction synchronization, input validation, and automated tests.
+- Expand CSV exports and add dedicated PDF reports and historical reporting.
+- Add secure authentication, user roles, cloud database storage, and backups for multi-device access.
+- Add visual analytics for revenue, expenses, inventory movement, cash flow, and profitability.
+
+### Medium priority
+
+- Add supplier records, purchase orders, and order history.
+- Add low-stock notifications and barcode scanning.
+- Build journal entries, a general ledger, and reconciliation workflows.
+
+### Longer-term ideas
+
+- Support multiple businesses and currencies.
+- Expand tax calculations and reporting for sales tax, VAT, and GST.
+- Explore inventory turnover, return on investment, sales forecasting, and AI-assisted insights.
+
+Together, these improvements could help the project evolve toward a broader small-business management platform.
 
 ## Contributing
 
