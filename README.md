@@ -8,6 +8,11 @@ A browser-based dashboard for exploring financial reporting and inventory manage
 
 Review the [current limitations](#current-limitations) before using it for business records.
 
+## Project links
+
+- **Repository:** https://github.com/brybry2121/learning-business-dashboard
+- **LinkedIn project showcase:** https://lnkd.in/gnS__r8h
+
 ## What this project does
 
 The dashboard helps users record inventory and financial information, calculate profitability and inventory value, and review business performance through four reports. It includes print and CSV export options and updates displayed totals as entries are made.
