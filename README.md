@@ -1,194 +1,117 @@
-# Business Automation Dashboard
+# Financial & Inventory Dashboard
 
-A comprehensive web-based Financial & Inventory Dashboard that integrates all 4 core financial reports with automatic synchronization. Perfect for small businesses following QuickBooks-style accounting principles.
+A browser-based dashboard for exploring financial reporting and inventory management. It brings an income statement, balance sheet, cash flow statement, and inventory list together in one interface.
 
-## 🌟 Features
+This project is intended for learning and demonstration. Review the [current limitations](#current-limitations) before using it for business records.
 
-### 📊 Complete Financial Reporting Suite
+## Features
 
-#### **Income Statement**
-- Track revenues from multiple sources
-- Record Cost of Goods Sold (COGS)
-- Manage operating expenses
-- Calculate gross profit, operating income, and net income automatically
-- Support for other income/expenses and taxes
-- Real-time calculations with every entry
+### Income statement
 
-#### **Balance Sheet**
-- **Assets:** Current assets (cash, inventory, receivables) and fixed assets (equipment, property)
-- **Liabilities:** Current and long-term liabilities with full tracking
-- **Owner's Equity:** Contributed capital and retained earnings (auto-calculated from net income)
-- **Auto-balancing validation** with visual indicators
-- Dynamic recalculation ensuring Assets = Liabilities + Equity
+Enter revenue, cost of goods sold (COGS), operating expenses, other income and expenses, and taxes. The dashboard calculates gross profit, operating income, and net income.
 
-#### **Cash Flow Statement**
-- **Operating Activities:** Track cash from day-to-day business operations
-- **Investing Activities:** Monitor cash used for investments and asset purchases
-- **Financing Activities:** Record loans, capital contributions, and repayments
-- **Net Change in Cash** automatically calculated across all activities
-- Detailed line-item tracking for each cash flow category
+```text
+Gross profit     = Revenue - COGS
+Operating income = Gross profit - Operating expenses
+Net income       = Operating income + Other income - Other expenses - Taxes
+```
 
-#### **Inventory Management**
-- Complete item tracking with SKU, name, category, and tax information
-- Unit cost and selling price management
-- Real-time quantity tracking
-- **Automatic valuation:** Total inventory value, retail value, and potential profit
-- Tax code support (Standard, Reduced, Zero-rated, Exempt)
-- Category filtering (Electronics, Furniture, Office Supplies, Food & Beverage, etc.)
-- Quick-action buttons for sales, expenses, loans, and tax recording
+For example, revenue of **$260** and COGS of **$200**, with no other income or expenses, produce gross profit and net income of **$60**.
 
-### 🔄 Automatic Synchronization
+### Balance sheet
 
-The dashboard implements **real-time synchronization** across all financial statements:
+Record current and fixed assets, current and long-term liabilities, and owner contributions. The dashboard displays retained earnings and checks the accounting equation:
 
-- **When inventory is added:**
-  - Balance Sheet: Inventory added as Current Asset
-  - Cash Flow: Purchase recorded as Operating Outflow
-  - All totals recalculated instantly
+```text
+Assets = Liabilities + Owner's equity
+```
 
-- **When sales are recorded:**
-  - Income Statement: Revenue and COGS updated
-  - Inventory: Quantity reduced
-  - Cash Flow: Cash inflow from operations
-  - Balance Sheet: Assets adjusted
+### Cash flow
 
-- **When expenses are added:**
-  - Income Statement: Operating expenses updated
-  - Cash Flow: Operating outflow recorded
-  - Net income recalculated
-  - Retained earnings updated in Balance Sheet
+Enter inflows and outflows for operating, investing, and financing activities. The dashboard calculates a net amount for each category and the overall change in cash.
 
-### 📤 Print & Export Capabilities
+### Inventory management
 
-- **Print Support:** Professional print layouts for all reports
-- **CSV Export:** Download data for:
-  - Income Statement
-  - Balance Sheet
-  - Cash Flow Statement
-  - Inventory List
-- **PDF-ready:** Use browser print-to-PDF for permanent records
+Add products with an SKU, name, category, unit cost, selling price, quantity, tax code, and tax-exempt status. The dashboard shows inventory cost value, retail value, and potential profit based on the entered quantities and prices.
 
-## 🚀 How to Use
+Inventory rows also provide sale, expense, loan, and tax actions. Adding inventory records its cost as an inventory asset and an operating cash outflow. Some other cross-statement updates are incomplete; see [current limitations](#current-limitations).
 
-### Quick Start
+### Reporting
 
-1. **Open the dashboard:** Open `index.html` in any modern web browser
-2. **Navigate between reports:** Use the tab buttons at the top
-3. **Add data:** Use the input forms in each section
-4. **Watch auto-sync in action:** Changes automatically update all related reports
+Each section includes print and CSV export buttons. The browser's print dialog can also be used to save a PDF where supported. Financial-statement CSV exports currently include only selected categories.
 
-### Example Workflow
+## Getting started
 
-1. **Add Initial Capital:**
-   - Go to Balance Sheet → Owner's Equity → Contributed Capital
-   - Add "Initial Investment" with amount
+1. Clone the repository:
 
-2. **Add Inventory:**
-   - Go to Inventory Management
-   - Fill in SKU, name, costs, quantity, category, and tax code
-   - Click "Add Item"
-   - ✅ Automatically updates Balance Sheet (Assets) and Cash Flow (Outflow)
+   ```bash
+   git clone https://github.com/brybry2121/learning-business-dashboard.git
+   cd learning-business-dashboard
+   ```
 
-3. **Record a Sale:**
-   - Click "Sale" button next to inventory item
-   - Enter quantity sold and sale price
-   - ✅ Automatically updates:
-     - Income Statement (Revenue + COGS)
-     - Inventory (Reduced quantity)
-     - Cash Flow (Operating Inflow)
+2. Open `index.html` in a modern browser.
+3. Use the tabs to enter financial information and inventory items.
+4. Review the displayed totals, then use **Print** or **Export CSV** when needed.
 
-4. **Add Operating Expenses:**
-   - Go to Income Statement → Operating Expenses
-   - Add expenses like "Rent", "Utilities", etc.
-   - ✅ Net Income automatically recalculated
-   - ✅ Retained Earnings updated in Balance Sheet
+The basic dashboard does not require an install or build step. The page loads third-party scripts and styles from CDNs, so an internet connection is needed to retrieve those resources. The repository also contains `package.json` dependencies and separate Stripe and Supabase integration files; these are not required to open the basic dashboard.
 
-5. **Review Financial Health:**
-   - Check Balance Sheet is balanced (✓ indicator)
-   - Review Net Income on Income Statement
-   - Analyze Net Change in Cash on Cash Flow Statement
+## Example workflow
 
-## 💾 Data Persistence
+1. In **Inventory Management**, add a product, its unit cost, selling price, quantity, category, and tax code.
+2. In **Income Statement**, enter revenue, COGS, expenses, other income, and taxes as applicable.
+3. In **Balance Sheet**, enter assets, liabilities, and capital, then review the balance indicator.
+4. In **Cash Flow**, enter operating, investing, and financing transactions.
+5. Review the numbers in each report and export or print the information you need.
 
-- All data is stored in **browser localStorage**
-- Data persists across browser sessions
-- Each user's data is isolated to their browser
-- No server required - fully client-side
+## Data storage
 
-## 🎨 Technology Stack
+Dashboard data is stored in the browser's `localStorage` and can persist between visits in the same browser and site context. It is not automatically shared across browsers or devices. Clearing browser storage can delete the data, so keep independent backups of important information.
 
-- **Frontend:** Pure HTML5, CSS3, JavaScript (ES6+)
-- **Storage:** Browser localStorage API
-- **Architecture:** Modular JavaScript with clear separation:
-  - `dashboard.js` - Core dashboard and financial statement logic
-  - `inventoryActions.js` - Inventory action buttons (Sale, Expense, Loan, Tax)
-  - `updateLinkedStatements.js` - Auto-synchronization engine
-  - `linkstatus.js` - Statement connectivity validation
-- **No dependencies:** No frameworks, no build process, no backend
-- **Fully static:** Deploy anywhere (Vercel, Netlify, GitHub Pages, etc.)
+## Current limitations
 
-## 📱 Responsive Design
+- **Statement synchronization is partial.** Adding inventory updates the inventory asset and operating cash outflow, but not every transaction updates every statement. For example, the inventory sale action records revenue and COGS and reduces quantity, but does not automatically record the sale as a cash inflow or refresh the inventory asset and retained earnings. Review and reconcile reports manually.
+- **CSV exports are partial.** Income exports omit other income, other expenses, and taxes; balance sheet exports omit equity; cash flow exports include operating entries only. Review exported files before relying on them.
+- **Integrations are not complete.** The Supabase client contains placeholder configuration, and the Stripe checkout example references a backend endpoint and placeholder key. The current dashboard initialization bypasses authentication.
+- **Accounting and tax results require independent review.** This is not a substitute for accounting software or professional advice.
 
-- Mobile-friendly layout
-- Touch-optimized buttons
-- Responsive tables with horizontal scroll
-- Adapts to screen sizes from mobile to desktop
+## Technology
 
-## 🧮 Accounting Principles
+- HTML, CSS, and vanilla JavaScript
+- Browser `localStorage` for dashboard data
+- CDN-hosted Chart.js-related scripts and Font Awesome styles
+- Browser print and CSV downloads for reporting
 
-The dashboard follows **standard accounting principles**:
+## Project structure
 
-- **Double-entry bookkeeping** concepts
-- **Accrual basis** accounting support
-- **Balance Sheet equation:** Assets = Liabilities + Owner's Equity
-- **Income Statement flow:** Revenue - COGS - Expenses = Net Income
-- **Cash Flow categorization:** Operating, Investing, Financing
-- **QuickBooks-style** terminology and structure
+```text
+learning-business-dashboard/
+├── index.html                 # Dashboard entry point
+├── dashboard.css              # Dashboard styles
+├── dashboard.js               # Forms, calculations, storage, and exports
+├── inventoryActions.js        # Inventory action handlers
+├── updateLinkedStatements.js  # Additional statement synchronization helpers
+├── linkstatus.js              # Statement link-status helper
+├── stripe-checkout.js         # Stripe checkout example
+├── supabaseClient.js          # Supabase client placeholder
+├── success.html               # Payment success page
+├── package.json               # Project metadata and dependencies
+└── README.md
+```
 
-## 📋 Features Checklist
+## Future improvements
 
-- ✅ Income Statement with full P&L tracking
-- ✅ Balance Sheet with auto-balancing
-- ✅ Cash Flow Statement (all 3 activities)
-- ✅ Inventory Management with SKU tracking
-- ✅ Automatic synchronization across all reports
-- ✅ Real-time calculations
-- ✅ localStorage persistence
-- ✅ Print support with clean layouts
-- ✅ CSV export functionality
-- ✅ Tax code management
-- ✅ Category-based organization
-- ✅ Quick-action buttons for inventory
-- ✅ Retained earnings auto-calculation
-- ✅ Professional UI with clear visual hierarchy
+- Complete and validate cross-statement transaction synchronization.
+- Export every financial statement category and total.
+- Add automated tests and improve input validation.
+- Add secure authentication, cloud storage, and multi-user support.
+- Explore low-stock alerts, sales analytics, and forecasting.
 
-## 🔮 Future Enhancements
+## Contributing
 
-Potential additions:
-- Cloud storage integration (Supabase, Firebase)
-- Multi-user support with authentication
-- Chart visualizations (trends, pie charts)
-- Budget vs. actual comparisons
-- Depreciation tracking for fixed assets
-- Invoice generation
-- Receipt upload and OCR
-- Multi-currency support
-- Report date range filtering
-- Financial ratio calculations
+1. Fork the repository and create a feature branch.
+2. Make and test your changes.
+3. Open a pull request describing the changes.
 
-## 📄 License
+## License
 
-ISC
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
----
-
-**Built for small businesses who need simple, effective financial management without the complexity of full accounting software.**
+The project declares the ISC license in `package.json`.
