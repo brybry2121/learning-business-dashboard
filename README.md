@@ -70,7 +70,7 @@ Each section includes print and CSV export buttons. The browser's print dialog c
 3. Use the tabs to enter financial information and inventory items.
 4. Review the displayed totals, then use **Print** or **Export CSV** when needed.
 
-The basic dashboard does not require an install or build step. The page loads third-party scripts and styles from CDNs, so an internet connection is needed to retrieve those resources. The repository also contains `package.json` dependencies and separate Stripe and Supabase integration files; these are not required to open the basic dashboard.
+The basic dashboard does not require an install or build step or external CDN assets. The repository also contains `package.json` dependencies and separate Stripe and Supabase integration files; these are not required to open the basic dashboard.
 
 ## Example workflow
 
