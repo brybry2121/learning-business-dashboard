@@ -2,7 +2,11 @@
 
 A browser-based dashboard for exploring financial reporting and inventory management. It brings an income statement, balance sheet, cash flow statement, and inventory list together in one interface.
 
-This project is intended for learning and demonstration. Review the [current limitations](#current-limitations) before using it for business records.
+## Project status
+
+**Work in progress.** This project is intended for learning and demonstration. Some features are incomplete, particularly cross-statement synchronization and reporting exports. The improvement ideas below are proposals, not committed release dates.
+
+Review the [current limitations](#current-limitations) before using it for business records.
 
 ## What this project does
 
@@ -82,6 +86,16 @@ For a product costing **$40** and sold for **$55**, recording a sale of one unit
 
 The action does not automatically add the cash inflow or refresh the balance sheet's inventory value and retained earnings. Review those figures and record or reconcile the missing information separately.
 
+### Sample inventory
+
+| SKU | Product | Category | Unit cost | Selling price | Quantity |
+|---|---|---|---:|---:|---:|
+| A1 | Computer | Electronics | $40 | $50 | 3 |
+| A2 | Computer | Electronics | $44 | $55 | 4 |
+| WIRE | Pen | Office Supplies | $2 | $4 | 4 |
+
+For these sample rows, inventory cost totals **$304**, retail value totals **$386**, and potential profit is **$82**. These are illustrative figures, not data included by default.
+
 ## Data storage
 
 Dashboard data is stored in the browser's `localStorage` and can persist between visits in the same browser and site context. It is not automatically shared across browsers or devices. Clearing browser storage can delete the data, so keep independent backups of important information.
@@ -119,9 +133,9 @@ learning-business-dashboard/
 └── README.md
 ```
 
-## Future improvements
+## Proposed improvements
 
-These are ideas, not implemented features or committed delivery dates.
+The following are ideas for possible future work, not implemented features or committed release dates.
 
 ### High priority
 
